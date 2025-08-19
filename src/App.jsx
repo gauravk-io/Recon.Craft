@@ -2,13 +2,13 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 // Shared Components
-import Navbar from "./components/Navbar";
+import Navbar from "./components/navbar";
 import Footer from "./components/Footer"; // ✅ imported footer
 
 // Sections for Home Page
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Lookbooks from "./components/Lookbooks";
+import Hero from "./components/hero"
+import About from "./components/about";
+import Lookbooks from "./components/lookbooks";
 import Plans from "./components/Plans";
 import Differentiater from "./components/Differentiater"; 
 import BlogHighlights from "./components/Blogs";
