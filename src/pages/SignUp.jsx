@@ -1,11 +1,52 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { User, Mail, Lock, Phone } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 
 const SignUp = () => {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirmPassword: ""
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (formData.password !== formData.confirmPassword) {
+      alert("Passwords do not match!");
+      return;
+    }
+
+    if (!formData.name || !formData.email || !formData.phone || !formData.password) {
+      alert("Please fill in all fields");
+      return;
+    }
+
+    const userData = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      password: formData.password
+    };
+
+    localStorage.setItem("reconcraft_user", JSON.stringify(userData));
+    alert("Account created successfully! Please login.");
+    navigate("/login");
+  };
+
   return (
     <div className="w-full bg-red-100 text-gray-900">
-      {/* Hero Section */}
       <section className="relative w-full h-[40vh] flex flex-col justify-center items-center bg-gradient-to-r from-teal-300 to-purple-500 text-white text-center px-6 shadow-lg">
         <h1 className="text-4xl md:text-5xl font-extrabold drop-shadow-lg mb-3">
           Create Your ReconCraft Account
@@ -15,7 +56,6 @@ const SignUp = () => {
         </p>
       </section>
 
-      {/* Signup Form Section */}
       <section className="py-20 px-6 md:px-12 flex justify-center">
         <motion.div
           className="w-full max-w-lg bg-sky-100 rounded-3xl shadow-2xl border border-gray-100 p-10"
@@ -27,8 +67,7 @@ const SignUp = () => {
             Sign Up
           </h2>
 
-          <form className="space-y-6">
-            {/* Full Name */}
+          <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
               <label className="block mb-2 font-semibold text-gray-700">
                 Full Name
@@ -37,13 +76,15 @@ const SignUp = () => {
                 <User className="w-5 h-5 text-purple-500 mr-2" />
                 <input
                   type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
                   placeholder="Abc Xyz"
                   className="w-full outline-none bg-transparent"
                 />
               </div>
             </div>
 
-            {/* Email */}
             <div>
               <label className="block mb-2 font-semibold text-gray-700">
                 Email
@@ -52,13 +93,15 @@ const SignUp = () => {
                 <Mail className="w-5 h-5 text-teal-500 mr-2" />
                 <input
                   type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   placeholder="you@example.com"
                   className="w-full outline-none bg-transparent"
                 />
               </div>
             </div>
 
-            {/* Phone Number */}
             <div>
               <label className="block mb-2 font-semibold text-gray-700">
                 Phone Number
@@ -67,13 +110,15 @@ const SignUp = () => {
                 <Phone className="w-5 h-5 text-purple-500 mr-2" />
                 <input
                   type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
                   placeholder="9876543210"
                   className="w-full outline-none bg-transparent"
                 />
               </div>
             </div>
 
-            {/* Password */}
             <div>
               <label className="block mb-2 font-semibold text-gray-700">
                 Password
@@ -82,13 +127,15 @@ const SignUp = () => {
                 <Lock className="w-5 h-5 text-purple-500 mr-2" />
                 <input
                   type="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
                   placeholder="Enter Password"
                   className="w-full outline-none bg-transparent"
                 />
               </div>
             </div>
 
-            {/* Confirm Password */}
             <div>
               <label className="block mb-2 font-semibold text-gray-700">
                 Confirm Password
@@ -97,13 +144,15 @@ const SignUp = () => {
                 <Lock className="w-5 h-5 text-teal-500 mr-2" />
                 <input
                   type="password"
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
                   placeholder="Re-enter Password"
                   className="w-full outline-none bg-transparent"
                 />
               </div>
             </div>
 
-            {/* Submit Button */}
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
@@ -114,14 +163,12 @@ const SignUp = () => {
             </motion.button>
           </form>
 
-          {/* Divider */}
           <div className="my-6 flex items-center">
             <div className="flex-grow h-px bg-gray-300"></div>
             <span className="mx-3 text-gray-500 text-sm">or</span>
             <div className="flex-grow h-px bg-gray-300"></div>
           </div>
 
-          {/* Social Sign Up */}
           <div className="flex gap-4 justify-center">
             <button className="w-1/2 py-3 rounded-lg border border-gray-300 hover:bg-gray-200 transition font-medium">
               Google
@@ -131,15 +178,14 @@ const SignUp = () => {
             </button>
           </div>
 
-          {/* Already have account */}
           <p className="text-center text-gray-800 mt-6">
             Already have an account?{" "}
-            <a
-              href="/login"
+            <Link
+              to="/login"
               className="text-purple-600 font-semibold hover:underline"
             >
               Log In
-            </a>
+            </Link>
           </p>
         </motion.div>
       </section>
